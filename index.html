@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airtime &amp; Data Store</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .network-btn.active { ring: 2px; transform: scale(1.05); }
+        .plan-card.selected { outline: 3px solid #f59e0b; }
+    </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full" style="background: linear-gradient(135deg, rgb(30, 27, 75), rgb(49, 46, 129));">
+  <header class="relative overflow-hidden">
+   <div data-template-id="hero-bg" class="canva-section absolute inset-0 opacity-20" style="background: rgb(30, 27, 75);"><img data-template-id="hero-image" class="canva-image w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/6214456/pexels-photo-6214456.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Smartphone and credit cards on a pink background illustrating digital payment and online shopping concept">
+   </div>
+   <div class="relative z-10 px-6 py-10 text-center">
+    <h1 data-template-id="hero-title" class="canva-text font-bold" style="color: rgb(255, 255, 255); font-weight: bold; font-style: normal; font-size: 32px;">Buy Airtime &amp; Data</h1>
+    <p data-template-id="hero-subtitle" class="canva-text mt-2" style="color: rgb(196, 181, 253); font-weight: 400; font-style: normal; font-size: 16px;">Instant top-up for all networks</p>
+   </div>
+  </header>
+  <main class="max-w-md mx-auto px-4 pb-10 -mt-4 relative z-20">
+   <div data-template-id="card-bg" class="canva-card rounded-2xl shadow-xl p-6 space-y-6" style="background: rgb(255, 255, 255);"><!-- Network Selection -->
+    <div>
+     <p data-template-id="network-label" class="canva-text font-medium mb-3" style="color: rgb(31, 41, 55); font-weight: 500; font-style: normal; font-size: 16px;">Select Network</p>
+     <div class="grid grid-cols-4 gap-3" id="network-grid"><button type="button" class="network-btn rounded-xl p-3 text-center border-2 border-transparent hover:border-yellow-400 transition-all" data-network="mtn">
+       <div class="w-10 h-10 mx-auto rounded-full bg-yellow-400 flex items-center justify-center font-bold text-xs text-black">
+        MTN
+       </div></button> <button type="button" class="network-btn rounded-xl p-3 text-center border-2 border-transparent hover:border-red-500 transition-all" data-network="airtel">
+       <div class="w-10 h-10 mx-auto rounded-full bg-red-500 flex items-center justify-center font-bold text-xs text-white">
+        Airtel
+       </div></button> <button type="button" class="network-btn rounded-xl p-3 text-center border-2 border-transparent hover:border-green-500 transition-all" data-network="glo">
+       <div class="w-10 h-10 mx-auto rounded-full bg-green-600 flex items-center justify-center font-bold text-xs text-white">
+        Glo
+       </div></button> <button type="button" class="network-btn rounded-xl p-3 text-center border-2 border-transparent hover:border-green-700 transition-all" data-network="9mobile">
+       <div class="w-10 h-10 mx-auto rounded-full bg-green-800 flex items-center justify-center font-bold text-xs text-white">
+        9mo
+       </div></button>
+     </div>
+    </div><!-- Phone Number -->
+    <div><label data-template-id="phone-label" class="canva-text font-medium block mb-2" for="phone-input" style="color: rgb(31, 41, 55); font-weight: 500; font-style: normal; font-size: 16px;">Phone Number</label> <input id="phone-input" type="tel" data-template-id="phone-input-field" class="canva-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-lg" maxlength="11" placeholder="08012345678" style="font-weight: 400; font-style: normal; font-size: 16px;">
+    </div><!-- Tabs -->
+    <div class="flex rounded-xl overflow-hidden border border-gray-200" id="tab-container"><button type="button" id="tab-airtime" class="flex-1 py-3 font-medium text-center transition-colors bg-amber-500 text-white" data-template-id="tab-airtime-btn" onclick="switchTab('airtime')" style="font-weight: 600; font-style: normal; font-size: 16px;">Airtime</button> <button type="button" id="tab-data" class="flex-1 py-3 font-medium text-center transition-colors bg-white text-gray-600" data-template-id="tab-data-btn" onclick="switchTab('data')" style="font-weight: 600; font-style: normal; font-size: 16px;">Data</button>
+    </div><!-- Airtime Plans -->
+    <div id="airtime-section" class="grid grid-cols-3 gap-3"><button type="button" data-template-id="airtime-100" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="100" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦100</button> <button type="button" data-template-id="airtime-200" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="200" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦200</button> <button type="button" data-template-id="airtime-500" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="500" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦500</button> <button type="button" data-template-id="airtime-1000" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="1000" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦1,000</button> <button type="button" data-template-id="airtime-2000" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="2000" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦2,000</button> <button type="button" data-template-id="airtime-5000" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="5000" style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">₦5,000</button>
+    </div><!-- Data Plans -->
+    <div id="data-section" class="grid grid-cols-2 gap-3 hidden"><button type="button" data-template-id="data-500mb" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="150" style="background: rgb(239, 246, 255); color: rgb(30, 64, 175); font-weight: 600; font-style: normal; font-size: 16px;">500MB — ₦150</button> <button type="button" data-template-id="data-1gb" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="300" style="background: rgb(239, 246, 255); color: rgb(30, 64, 175); font-weight: 600; font-style: normal; font-size: 16px;">1GB — ₦300</button> <button type="button" data-template-id="data-2gb" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="500" style="background: rgb(239, 246, 255); color: rgb(30, 64, 175); font-weight: 600; font-style: normal; font-size: 16px;">2GB — ₦500</button> <button type="button" data-template-id="data-5gb" class="canva-card plan-card rounded-xl p-4 text-center border border-gray-100 hover:shadow-md transition-all" data-amount="1200" style="background: rgb(239, 246, 255); color: rgb(30, 64, 175); font-weight: 600; font-style: normal; font-size: 16px;">5GB — ₦1,200</button>
+    </div><!-- Buy Button --> <button type="button" id="buy-btn" data-template-id="buy-button" class="canva-button w-full py-4 rounded-xl font-bold text-lg transition-all hover:opacity-90 disabled:opacity-50" disabled="" onclick="handlePurchase()" style="background: rgb(245, 158, 11); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Buy Now</button> <!-- Success Message -->
+    <div id="success-msg" class="hidden text-center py-4 rounded-xl bg-green-50 border border-green-200"><i data-lucide="check-circle" class="mx-auto text-green-500" style="width:40px;height:40px"></i>
+     <p data-template-id="success-text" class="canva-text mt-2 font-medium" style="color: rgb(22, 101, 52); font-weight: 600; font-style: normal; font-size: 16px;">Purchase successful! ✅</p>
+    </div>
+   </div>
+  </main>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    lucide.createIcons();
+
+    let selectedNetwork = null;
+    let selectedAmount = null;
+    let currentTab = 'airtime';
+
+    // Network selection
+    document.getElementById('network-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.network-btn');
+        if (!btn) return;
+        document.querySelectorAll('.network-btn').forEach(b => b.classList.remove('border-amber-400', 'bg-amber-50'));
+        btn.classList.add('border-amber-400', 'bg-amber-50');
+        selectedNetwork = btn.dataset.network;
+        checkReady();
+    });
+
+    // Plan selection
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.plan-card');
+        if (!card) return;
+        const section = card.closest('#airtime-section, #data-section');
+        section.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedAmount = card.dataset.amount;
+        checkReady();
+    });
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.getElementById('airtime-section').classList.toggle('hidden', tab !== 'airtime');
+        document.getElementById('data-section').classList.toggle('hidden', tab !== 'data');
+        document.getElementById('tab-airtime').className = `flex-1 py-3 font-medium text-center transition-colors ${tab === 'airtime' ? 'bg-amber-500 text-white' : 'bg-white text-gray-600'}`;
+        document.getElementById('tab-data').className = `flex-1 py-3 font-medium text-center transition-colors ${tab === 'data' ? 'bg-amber-500 text-white' : 'bg-white text-gray-600'}`;
+        selectedAmount = null;
+        document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+        checkReady();
+    }
+
+    function checkReady() {
+        const phone = document.getElementById('phone-input').value.trim();
+        document.getElementById('buy-btn').disabled = !(selectedNetwork && selectedAmount && phone.length >= 10);
+    }
+
+    document.getElementById('phone-input').addEventListener('input', checkReady);
+
+    function handlePurchase() {
+        document.getElementById('buy-btn').disabled = true;
+        setTimeout(() => {
+            document.getElementById('success-msg').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('success-msg').classList.add('hidden');
+                document.getElementById('buy-btn').disabled = false;
+            }, 3000);
+        }, 800);
+    }
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0fe89f660624f0c',t:'MTc4MjE2NTc2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
